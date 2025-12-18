@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">CC</div>
+        <div>
+          <div class="eyebrow">CampusConnect</div>
+          <h1>Social hub for your college</h1>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="ghost">Browse Courses</button>
+        <button class="primary">Open App</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero glass">
+        <div>
+          <p class="eyebrow">Students & Professors</p>
+          <h2>Meet, collaborate, and stay in sync.</h2>
+          <p class="subhead">Create posts, share resources, and let professors publish course updates in a modern, student-first experience.</p>
+          <div class="cta-row">
+            <button class="primary" id="newPostButton">Start a Conversation</button>
+            <button class="ghost">See Study Groups</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-label">Live Chat</div>
+          <ul class="chat" id="chatPreview"></ul>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel" aria-labelledby="student-feed">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Student Feed</p>
+              <h3 id="student-feed">Campus pulse</h3>
+            </div>
+            <button class="small ghost" id="clearPosts">Clear</button>
+          </div>
+          <ul class="list" id="posts"></ul>
+        </article>
+
+        <article class="panel" aria-labelledby="professor-courses">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Professors</p>
+              <h3 id="professor-courses">Courses & announcements</h3>
+            </div>
+            <button class="small ghost" id="clearCourses">Clear</button>
+          </div>
+          <ul class="list" id="courses"></ul>
+          <form class="stack" id="courseForm">
+            <label>Upload course info</label>
+            <input name="title" placeholder="Course title" required />
+            <input name="professor" placeholder="Professor" required />
+            <textarea name="details" placeholder="Syllabus, resources, or announcements" required></textarea>
+            <button class="primary" type="submit">Publish course update</button>
+          </form>
+        </article>
+
+        <article class="panel" aria-labelledby="study-groups">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Study Groups</p>
+              <h3 id="study-groups">Join or start a circle</h3>
+            </div>
+            <button class="small ghost" id="newGroup">New Group</button>
+          </div>
+          <ul class="list" id="groups"></ul>
+        </article>
+
+        <article class="panel" aria-labelledby="resources">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Resources</p>
+              <h3 id="resources">Quick access</h3>
+            </div>
+            <button class="small ghost" id="refreshResources">Refresh</button>
+          </div>
+          <ul class="list two-col" id="resourcesList"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="sheet" id="postSheet" hidden>
+    <div class="sheet-content">
+      <div class="sheet-head">
+        <h3>New student post</h3>
+        <button class="ghost" id="closeSheet">Close</button>
+      </div>
+      <form class="stack" id="postForm">
+        <input name="author" placeholder="Your name" required />
+        <input name="topic" placeholder="Topic" required />
+        <textarea name="body" placeholder="Share something with your campus" required></textarea>
+        <button class="primary" type="submit">Post</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
